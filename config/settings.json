@@ -1,0 +1,88 @@
+{
+  "log_sources": {
+    "nginx": {
+      "enabled": true,
+      "path": "data/sample_logs/nginx_access.log",
+      "format": "combined"
+    },
+    "firewall": {
+      "enabled": true,
+      "path": "data/sample_logs/firewall.log",
+      "format": "syslog"
+    },
+    "windows_events": {
+      "enabled": true,
+      "path": "data/sample_logs/windows_security.csv",
+      "format": "csv"
+    }
+  },
+  "detection": {
+    "brute_force": {
+      "enabled": true,
+      "threshold": 5,
+      "time_window_minutes": 5
+    },
+    "port_scan": {
+      "enabled": true,
+      "threshold": 10,
+      "time_window_minutes": 2
+    },
+    "unauthorized_access": {
+      "enabled": true,
+      "status_codes": [401, 403]
+    }
+  },
+  "threat_intelligence": {
+    "enabled": true,
+    "cache_ttl_hours": 24,
+    "providers": {
+      "virustotal": {
+        "enabled": true,
+        "rate_limit_per_minute": 4
+      },
+      "abuseipdb": {
+        "enabled": true,
+        "rate_limit_per_minute": 60
+      },
+      "ipinfo": {
+        "enabled": true,
+        "rate_limit_per_minute": 50
+      }
+    }
+  },
+  "alerting": {
+    "console": {
+      "enabled": true,
+      "level": "INFO"
+    },
+    "file": {
+      "enabled": true,
+      "path": "data/alerts.log",
+      "level": "WARNING"
+    },
+    "email": {
+      "enabled": false,
+      "smtp_server": "smtp.gmail.com",
+      "smtp_port": 587,
+      "recipients": ["soc-team@example.com"]
+    }
+  },
+  "response": {
+    "dry_run": true,
+    "actions": {
+      "ip_block": {
+        "enabled": true,
+        "auto_execute": false
+      },
+      "account_lockout": {
+        "enabled": false,
+        "auto_execute": false
+      }
+    }
+  },
+  "reporting": {
+    "output_dir": "data/reports",
+    "formats": ["html", "json"],
+    "schedule": "daily"
+  }
+}

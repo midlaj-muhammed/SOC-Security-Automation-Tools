@@ -1,0 +1,156 @@
+{
+    "rules": [
+        {
+            "id": "RULE-001",
+            "name": "Brute Force Attack Detection",
+            "description": "Detects multiple failed authentication attempts from the same IP",
+            "severity": "HIGH",
+            "enabled": true,
+            "conditions": {
+                "event_type": "failed_login",
+                "threshold": 5,
+                "time_window_minutes": 5,
+                "group_by": "source_ip"
+            },
+            "actions": [
+                "alert",
+                "enrich_ti",
+                "block_ip"
+            ]
+        },
+        {
+            "id": "RULE-002",
+            "name": "Port Scan Detection",
+            "description": "Detects sequential port access from single IP address",
+            "severity": "MEDIUM",
+            "enabled": true,
+            "conditions": {
+                "event_type": "connection",
+                "unique_ports_threshold": 10,
+                "time_window_minutes": 2,
+                "group_by": "source_ip"
+            },
+            "actions": [
+                "alert",
+                "enrich_ti"
+            ]
+        },
+        {
+            "id": "RULE-003",
+            "name": "Unauthorized Access Attempt",
+            "description": "Detects HTTP 401/403 responses indicating unauthorized access",
+            "severity": "MEDIUM",
+            "enabled": true,
+            "conditions": {
+                "event_type": "http_request",
+                "status_codes": [
+                    401,
+                    403
+                ],
+                "threshold": 3,
+                "time_window_minutes": 10,
+                "group_by": "source_ip"
+            },
+            "actions": [
+                "alert",
+                "enrich_ti"
+            ]
+        },
+        {
+            "id": "RULE-004",
+            "name": "Suspicious User Agent",
+            "description": "Detects known malicious or scanning user agents",
+            "severity": "LOW",
+            "enabled": true,
+            "conditions": {
+                "event_type": "http_request",
+                "user_agent_patterns": [
+                    "sqlmap",
+                    "nikto",
+                    "nmap",
+                    "masscan",
+                    "metasploit",
+                    "burp"
+                ]
+            },
+            "actions": [
+                "alert"
+            ]
+        },
+        {
+            "id": "RULE-005",
+            "name": "Privilege Escalation Attempt",
+            "description": "Detects Windows Event ID 4672 (Special privileges assigned)",
+            "severity": "HIGH",
+            "enabled": true,
+            "conditions": {
+                "event_type": "windows_event",
+                "event_id": 4672,
+                "threshold": 3,
+                "time_window_minutes": 15
+            },
+            "actions": [
+                "alert",
+                "notify_soc"
+            ]
+        },
+        {
+            "id": "RULE-006",
+            "name": "Multiple Failed RDP Logins",
+            "description": "Detects multiple failed RDP authentication attempts",
+            "severity": "HIGH",
+            "enabled": true,
+            "conditions": {
+                "event_type": "windows_event",
+                "event_id": 4625,
+                "logon_type": 10,
+                "threshold": 5,
+                "time_window_minutes": 5,
+                "group_by": "source_ip"
+            },
+            "actions": [
+                "alert",
+                "enrich_ti",
+                "block_ip"
+            ]
+        },
+        {
+            "id": "RULE-007",
+            "name": "SQL Injection Attempt",
+            "description": "Detects common SQL injection patterns in HTTP requests",
+            "severity": "CRITICAL",
+            "enabled": true,
+            "conditions": {
+                "event_type": "http_request",
+                "uri_patterns": [
+                    "' OR '1'='1",
+                    "UNION SELECT",
+                    "DROP TABLE",
+                    "'; DROP",
+                    "1=1--"
+                ]
+            },
+            "actions": [
+                "alert",
+                "block_ip",
+                "notify_soc"
+            ]
+        },
+        {
+            "id": "RULE-008",
+            "name": "Excessive Bandwidth Usage",
+            "description": "Detects unusually large data transfers",
+            "severity": "MEDIUM",
+            "enabled": true,
+            "conditions": {
+                "event_type": "http_request",
+                "bytes_sent_threshold": 104857600,
+                "time_window_minutes": 5,
+                "group_by": "source_ip"
+            },
+            "actions": [
+                "alert"
+            ]
+        }
+    ]
+}

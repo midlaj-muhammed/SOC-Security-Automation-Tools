@@ -1,0 +1,18 @@
+{
+  "virustotal": {
+    "api_key": "YOUR_VIRUSTOTAL_API_KEY_HERE",
+    "base_url": "https://www.virustotal.com/api/v3"
+  },
+  "abuseipdb": {
+    "api_key": "YOUR_ABUSEIPDB_API_KEY_HERE",
+    "base_url": "https://api.abuseipdb.com/api/v2"
+  },
+  "ipinfo": {
+    "api_key": "YOUR_IPINFO_API_KEY_HERE",
+    "base_url": "https://ipinfo.io"
+  },
+  "email": {
+    "username": "your-email@example.com",
+    "password": "your-app-password"
+  }
+}
